@@ -1,0 +1,2373 @@
+<?xml version="1.0"?>
+<AlteryxDocument yxmdVer="2024.2" RunE2="T">
+  <Nodes>
+    <Node ToolID="22">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+        <Position x="595" y="298" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="False" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="STORE VISITS" selected="False" type="Double" size="8" />
+            <SelectField field="SPEND CATEGORY" selected="False" />
+            <SelectField field="VISIT CATEGORY" selected="False" />
+            <SelectField field="AVG SPEND" selected="False" />
+            <SelectField field="CITY NAME" selected="False" />
+            <SelectField field="STATE ABBREVIATION" selected="False" />
+            <SelectField field="FIPS ZIP CODE" selected="False" />
+            <SelectField field="EST HOUSEHOLD INCOME V5" selected="True" rename="EST HOUSEHOLD INCOME" />
+            <SelectField field="NUMBER OF ADULTS IN LIVING UNIT" selected="True" type="Double" size="8" />
+            <SelectField field="CHILDREN: AGE 0-18 VERSION 3" selected="True" rename="CHILDREN: AGE 0-18" />
+            <SelectField field="*Unknown" selected="True" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+    </Node>
+    <Node ToolID="23">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AutoField.AutoField">
+        <Position x="511" y="298" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Fields>
+            <Field field="CUSTOMER_ID" selected="True" />
+            <Field field="TOTAL SPEND" selected="True" />
+            <Field field="STORE VISITS" selected="True" />
+            <Field field="SPEND CATEGORY" selected="True" />
+            <Field field="VISIT CATEGORY" selected="True" />
+            <Field field="AVG SPEND" selected="True" />
+            <Field field="CITY NAME" selected="True" />
+            <Field field="STATE ABBREVIATION" selected="True" />
+            <Field field="FIPS ZIP CODE" selected="True" />
+            <Field field="EST HOUSEHOLD INCOME V5" selected="True" />
+            <Field field="LENGTH OF RESIDENCE" selected="True" />
+            <Field field="NUMBER OF ADULTS IN LIVING UNIT" selected="True" />
+            <Field field="MOSAIC HOUSEHOLD" selected="True" />
+            <Field field="CHILDREN: AGE 0-18 VERSION 3" selected="True" />
+            <Field field="SOURCE" selected="True" />
+            <Field field="*Unknown" selected="True" />
+          </Fields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Set field types</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="CUSTOMER_ID" size="11" source="(Multiple Sources)" type="String" />
+            <Field name="TOTAL SPEND" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="Double" />
+            <Field name="STORE VISITS" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="Byte" />
+            <Field name="SPEND CATEGORY" size="4" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="String" />
+            <Field name="VISIT CATEGORY" size="4" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="String" />
+            <Field name="AVG SPEND" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="Double" />
+            <Field name="CITY NAME" size="11" source="(Multiple Sources)" type="String" />
+            <Field name="STATE ABBREVIATION" size="2" source="(Multiple Sources)" type="String" />
+            <Field name="FIPS ZIP CODE" source="(Multiple Sources)" type="Int32" />
+            <Field name="EST HOUSEHOLD INCOME V5" size="15" source="(Multiple Sources)" type="String" />
+            <Field name="LENGTH OF RESIDENCE" size="2" source="(Multiple Sources)" type="String" />
+            <Field name="NUMBER OF ADULTS IN LIVING UNIT" source="(Multiple Sources)" type="Byte" />
+            <Field name="MOSAIC HOUSEHOLD" size="3" source="(Multiple Sources)" type="String" />
+            <Field name="CHILDREN: AGE 0-18 VERSION 3" size="10" source="(Multiple Sources)" type="String" />
+            <Field name="SOURCE" size="7" source="Formula: (Multiple Sources)" type="String" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxAutoField" />
+    </Node>
+    <Node ToolID="24">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.TextToColumns.TextToColumns">
+        <Position x="703" y="298" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Field>EST HOUSEHOLD INCOME</Field>
+          <ErrorHandling>Last</ErrorHandling>
+          <RootName>EST HOUSEHOLD INCOME</RootName>
+          <Delimeters value="-" />
+          <NumFields value="2" />
+          <Flags value="0" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Split Household income bracket into 2 columns</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxTextToColumns" />
+    </Node>
+    <Node ToolID="25">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="835" y="298" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="Replace([EST HOUSEHOLD INCOME1], &quot;$&quot;, &quot;&quot;)" field="EST HOUSEHOLD INCOME1" size="15" type="String" enabled="true" />
+            <FormulaField expression="Replace([EST HOUSEHOLD INCOME1], &quot;+&quot;, &quot;&quot;)" field="EST HOUSEHOLD INCOME1" size="15" type="String" enabled="true" />
+            <FormulaField expression="Replace([EST HOUSEHOLD INCOME2], &quot;$&quot;, &quot;&quot;)" field="EST HOUSEHOLD INCOME2" size="15" type="String" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Remove Household Income columns' symbols</AnnotationText>
+          <DefaultAnnotationText>EST HOUSEHOLD INCOME1 = Replace([EST HOUSEHOLD INCOME1], "$", "")
+EST HOUSEHOLD ...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="29">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="1003" y="226" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="Switch([CHILDREN: AGE 0-18],&#xA;&quot;0&quot;,&#xA;&quot;Yes&quot;,&quot;1&quot;,&#xA;&quot;Likely&quot;, &quot;1&quot;,&#xA;&quot;Possible&quot;, &quot;1&quot;)" field="CHILDREN: AGE 0-18" size="10" type="String" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Convert Child likeliness Linkert scale into a binary scale</AnnotationText>
+          <DefaultAnnotationText>CHILDREN: AGE 0-18 = Switch([CHILDREN: AGE 0-18],
+"0",
+"Yes","1",
+"Likely", "1",...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="30">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+        <Position x="1135" y="226" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="True" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="CUSTOMER_ID" selected="True" />
+            <SelectField field="LENGTH OF RESIDENCE" selected="True" type="Int64" size="8" />
+            <SelectField field="NUMBER OF ADULTS IN LIVING UNIT" selected="True" type="Int64" size="8" />
+            <SelectField field="CHILDREN: AGE 0-18" selected="True" type="Int64" size="8" />
+            <SelectField field="EST HOUSEHOLD INCOME1" selected="True" rename="EST HH INCOME - LOWER BOUND" type="Int64" size="8" />
+            <SelectField field="TOTAL SPEND" selected="True" />
+            <SelectField field="MOSAIC HOUSEHOLD" selected="True" />
+            <SelectField field="SOURCE" selected="True" />
+            <SelectField field="EST HOUSEHOLD INCOME2" selected="False" />
+            <SelectField field="EST HOUSEHOLD INCOME" selected="False" />
+            <SelectField field="*Unknown" selected="True" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+    </Node>
+    <Node ToolID="31">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="1231" y="226" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="Left([MOSAIC HOUSEHOLD], 1)" field="MOSAIC GROUP" size="1073741823" type="V_WString" enabled="true" />
+            <FormulaField expression="1" field="MOSAIC FLAG" size="1073741823" type="V_WString" enabled="true" />
+            <FormulaField expression="Right([MOSAIC HOUSEHOLD], 2)" field="MOSAIC SUBGROUP" size="1073741823" type="V_WString" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Split Mosaic Household value into Mosaic Group and Subgroup</AnnotationText>
+          <DefaultAnnotationText>MOSAIC GROUP = Left([MOSAIC HOUSEHOLD], 1)
+MOSAIC FLAG = 1
+MOSAIC SUBGROUP = Rig...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="32">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+        <Position x="1363" y="226" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="True" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="CUSTOMER_ID" selected="True" />
+            <SelectField field="LENGTH OF RESIDENCE" selected="True" />
+            <SelectField field="NUMBER OF ADULTS IN LIVING UNIT" selected="True" />
+            <SelectField field="CHILDREN: AGE 0-18" selected="True" />
+            <SelectField field="EST HH INCOME - LOWER BOUND" selected="True" />
+            <SelectField field="TOTAL SPEND" selected="True" />
+            <SelectField field="MOSAIC HOUSEHOLD" selected="False" />
+            <SelectField field="SOURCE" selected="True" />
+            <SelectField field="MOSAIC GROUP" selected="True" />
+            <SelectField field="MOSAIC SUBGROUP" selected="True" />
+            <SelectField field="MOSAIC FLAG" selected="True" />
+            <SelectField field="*Unknown" selected="True" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+    </Node>
+    <Node ToolID="38">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Join.Join">
+        <Position x="1434" y="366" />
+      </GuiSettings>
+      <Properties>
+        <Configuration joinByRecordPos="False">
+          <JoinInfo connection="Left">
+            <Field field="MOSAIC GROUP" />
+          </JoinInfo>
+          <JoinInfo connection="Right">
+            <Field field="MOSAIC GROUP" />
+          </JoinInfo>
+          <SelectConfiguration>
+            <Configuration outputConnection="Join">
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="Right_MOSAIC GROUP" selected="False" rename="Right_MOSAIC GROUP" input="Right_" />
+                <SelectField field="Right_Segment/ Group" selected="False" input="Right_" />
+                <SelectField field="Right_TEST" selected="False" input="Right_" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+          </SelectConfiguration>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoin" />
+    </Node>
+    <Node ToolID="45">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.CrossTab.CrossTab">
+        <Position x="1687" y="490" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <GroupFields>
+            <Field field="CUSTOMER_ID" />
+            <Field field="LENGTH OF RESIDENCE" />
+            <Field field="NUMBER OF ADULTS IN LIVING UNIT" />
+            <Field field="CHILDREN: AGE 0-18" />
+            <Field field="EST HH INCOME - LOWER BOUND" />
+            <Field field="TOTAL SPEND" />
+            <Field field="SOURCE" />
+          </GroupFields>
+          <HeaderField field="MOSAIC GROUP" />
+          <DataField field="MOSAIC FLAG" />
+          <Methods>
+            <Method method="Sum" />
+          </Methods>
+          <RetainSpecChars value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Pivot Mosaic Group across Mosaic Flag for each Customer ID</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="CUSTOMER_ID" size="11" source="CrossTab:Group:Sum:" type="String" />
+            <Field name="LENGTH OF RESIDENCE" source="CrossTab:Group:Sum:" type="Int64" />
+            <Field name="NUMBER OF ADULTS IN LIVING UNIT" source="CrossTab:Group:Sum:" type="Int64" />
+            <Field name="CHILDREN: AGE 0-18" source="CrossTab:Group:Sum:" type="Int64" />
+            <Field description="TextToColumns: Parsed from EST HOUSEHOLD INCOME" name="EST HH INCOME - LOWER BOUND" source="CrossTab:Group:Sum:" type="Int64" />
+            <Field name="TOTAL SPEND" source="CrossTab:Group:Sum:" type="Double" />
+            <Field name="SOURCE" size="7" source="CrossTab:Group:Sum:" type="String" />
+            <Field name="A" source="CrossTab:Header:MOSAIC GROUP:A:Sum:" type="Int64" />
+            <Field name="B" source="CrossTab:Header:MOSAIC GROUP:B:Sum:" type="Int64" />
+            <Field name="C" source="CrossTab:Header:MOSAIC GROUP:C:Sum:" type="Int64" />
+            <Field name="D" source="CrossTab:Header:MOSAIC GROUP:D:Sum:" type="Int64" />
+            <Field name="E" source="CrossTab:Header:MOSAIC GROUP:E:Sum:" type="Int64" />
+            <Field name="F" source="CrossTab:Header:MOSAIC GROUP:F:Sum:" type="Int64" />
+            <Field name="G" source="CrossTab:Header:MOSAIC GROUP:G:Sum:" type="Int64" />
+            <Field name="H" source="CrossTab:Header:MOSAIC GROUP:H:Sum:" type="Int64" />
+            <Field name="I" source="CrossTab:Header:MOSAIC GROUP:I:Sum:" type="Int64" />
+            <Field name="J" source="CrossTab:Header:MOSAIC GROUP:J:Sum:" type="Int64" />
+            <Field name="K" source="CrossTab:Header:MOSAIC GROUP:K:Sum:" type="Int64" />
+            <Field name="L" source="CrossTab:Header:MOSAIC GROUP:L:Sum:" type="Int64" />
+            <Field name="M" source="CrossTab:Header:MOSAIC GROUP:M:Sum:" type="Int64" />
+            <Field name="N" source="CrossTab:Header:MOSAIC GROUP:N:Sum:" type="Int64" />
+            <Field name="O" source="CrossTab:Header:MOSAIC GROUP:O:Sum:" type="Int64" />
+            <Field name="P" source="CrossTab:Header:MOSAIC GROUP:P:Sum:" type="Int64" />
+            <Field name="Q" source="CrossTab:Header:MOSAIC GROUP:Q:Sum:" type="Int64" />
+            <Field name="R" source="CrossTab:Header:MOSAIC GROUP:R:Sum:" type="Int64" />
+            <Field name="S" source="CrossTab:Header:MOSAIC GROUP:S:Sum:" type="Int64" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxCrossTab" />
+    </Node>
+    <Node ToolID="47">
+      <GuiSettings>
+        <Position x="1831" y="490" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Value name="listbox Select Incoming Fields">"A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S"</Value>
+          <Value name="radio Null Value">True</Value>
+          <Value name="radio User Specified Replace From Value">False</Value>
+          <Value name="updown User Replace Value">0.00000</Value>
+          <Value name="radio Mean">False</Value>
+          <Value name="radio Median">False</Value>
+          <Value name="radio Mode">False</Value>
+          <Value name="radio User Specified Replace With Value">True</Value>
+          <Value name="updown User Replace With Value">0.00000</Value>
+          <Value name="checkbox Impute Indicator">False</Value>
+          <Value name="checkbox Imputed Values Separate Field">False</Value>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Replace Nulls with 0 in each Mosaic Group Column</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <Dependencies>
+          <Implicit />
+        </Dependencies>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="CUSTOMER_ID" size="11" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="String" />
+            <Field name="LENGTH OF RESIDENCE" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="NUMBER OF ADULTS IN LIVING UNIT" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="CHILDREN: AGE 0-18" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="EST HH INCOME - LOWER BOUND" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="TOTAL SPEND" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Double" />
+            <Field name="SOURCE" size="7" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="String" />
+            <Field name="A" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="B" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="C" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="D" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="E" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="F" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="G" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="H" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="I" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="J" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="K" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="L" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="M" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="N" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="O" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="P" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="Q" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="R" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+            <Field name="S" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings Macro="Imputation_v3.yxmc" />
+    </Node>
+    <Node ToolID="50">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="1951" y="490" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Mode>Simple</Mode>
+          <Simple>
+            <Operator>=</Operator>
+            <Field>SOURCE</Field>
+            <Operands>
+              <IgnoreTimeInDateTime>True</IgnoreTimeInDateTime>
+              <DateType>fixed</DateType>
+              <PeriodDate>2025-10-11 14:05:14</PeriodDate>
+              <PeriodType>
+              </PeriodType>
+              <PeriodCount>0</PeriodCount>
+              <Operand>CURRENT</Operand>
+              <StartDate>2025-10-11 14:05:14</StartDate>
+              <EndDate>2025-10-11 14:05:14</EndDate>
+            </Operands>
+          </Simple>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Split Current and New customers</AnnotationText>
+          <DefaultAnnotationText>[SOURCE] = "CURRENT"</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="92">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+        <Position x="3198" y="402" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <File MaxRecords="" FileFormat="25">C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\LifetimeValue_CustomerMosaicAndSpendDetail.xlsx|||Customer Mosaic and Spend Detail</File>
+          <Passwords />
+          <Disable>False</Disable>
+          <FormatSpecificOptions>
+            <PreserveFormat>False</PreserveFormat>
+            <UNCLocal>False</UNCLocal>
+            <SkipFieldNames>False</SkipFieldNames>
+            <SuppressBlankFile>False</SuppressBlankFile>
+            <OutputOption>Overwrite</OutputOption>
+          </FormatSpecificOptions>
+          <MultiFile value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Output to LifetimeValue_CustomerMosaicAndSpendDetail.xlsx
+Sheet=Customer Mosaic and Spend De...</AnnotationText>
+          <DefaultAnnotationText>LifetimeValue_CustomerMosaicAndSpendDetail.xlsx
+Query=Customer Mosaic and Spend De...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <Dependencies>
+          <Implicit />
+        </Dependencies>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileOutput" />
+    </Node>
+    <Node ToolID="90">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="2117" y="425" width="366" height="229" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Forest Model 3 - Using Mosaic Groups A - S</Caption>
+          <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Forest Model 3 - Using Mosaic Groups A - S</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="79">
+          <GuiSettings>
+            <Position x="2142" y="474" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Value name="Model Name">ForestModel3</Value>
+              <Value name="Y Var">TOTAL SPEND</Value>
+              <Value name="X Vars">LENGTH OF RESIDENCE + NUMBER OF ADULTS IN LIVING UNIT + CHILDREN: AGE 0-18 + EST HH INCOME - LOWER BOUND + A + B + C + D + E + F + G + H + I + J + K + L + M + N + O + P + Q + R + S</Value>
+              <Value name="Num Trees">500</Value>
+              <Value name="Custom Num Vars">False</Value>
+              <Value name="Num Vars">3</Value>
+              <Value name="model.size">False</Value>
+              <Value name="total.nodes">100</Value>
+              <Value name="max.depth">10</Value>
+              <Value name="node.size">5</Value>
+              <Value name="replace">True</Value>
+              <Value name="samp.rate">100</Value>
+              <Value name="inches">True</Value>
+              <Value name="in.w">5.50</Value>
+              <Value name="in.h">5.50</Value>
+              <Value name="centimeters">False</Value>
+              <Value name="cm.w">13.00</Value>
+              <Value name="cm.h">14.95</Value>
+              <Value name="graph.resolution">1x</Value>
+              <Value name="pointsize">10</Value>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Forest Model - Calculate Predicted Spend using Mosaic Groups A - S</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <Dependencies>
+              <Implicit />
+            </Dependencies>
+          </Properties>
+          <EngineSettings Macro="Predictive Tools\Forest_Model.yxmc" />
+        </Node>
+        <Node ToolID="72">
+          <GuiSettings Plugin="Score">
+            <Position x="2274" y="474" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Value name="modelChoice">Local Model</Value>
+              <Value name="score field">FM3_PREDICTED_SPEND</Value>
+              <Value name="is oversampled">False</Value>
+              <Value name="oversampled value">
+              </Value>
+              <Value name="original percent">2</Value>
+              <Value name="log y">False</Value>
+              <Value name="prediction.interval">False</Value>
+              <Value name="interval.level">95</Value>
+              <Value name="append.xdf">False</Value>
+              <Value name="num.records">256000</Value>
+              <Value name="credentials">
+              </Value>
+              <Value name="models">
+              </Value>
+              <Value name="page">
+              </Value>
+              <Value name="errorStatus">
+              </Value>
+              <Value name="modelDetailJSON">
+              </Value>
+              <Value name="modelDetails">{"Name":"","Owner":"","Status":"","Id":"","LastDeployment":"","LastUpdated":"","LatestVersion":"","ActiveVersion":"","NumReplications":"","NumVersions":""}</Value>
+              <Value name="promoteURL">
+              </Value>
+              <Value name="username">
+              </Value>
+              <Value name="model_name">
+              </Value>
+              <Value name="model_owner">
+              </Value>
+              <Value name="apiKey">
+              </Value>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Score Forest Model</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings Macro="Score\Supporting_Macros\score-engine.yxmc" EngineDll="Macro" EngineDllEntryPoint="Score\Supporting_Macros\score-engine.yxmc" />
+        </Node>
+        <Node ToolID="73">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+            <Position x="2286" y="570" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <TempFile>C:\Users\Arminn\AppData\Local\Temp\Alteryx\Engine_24788_9dfde137ec214d3d8b87f7a5cf1ae80b_\Engine_24788_d0d536da56e74ec5a2a046922761ec7d~.yxdb</TempFile>
+              <TempFileDataProfiling />
+              <Layout>
+                <ViewMode>Single</ViewMode>
+                <ViewSize value="100" />
+                <View1>
+                  <DefaultTab>Report</DefaultTab>
+                  <Hints>
+                    <Table />
+                  </Hints>
+                </View1>
+                <View2 />
+              </Layout>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+        </Node>
+        <Node ToolID="97">
+          <GuiSettings Plugin="AlteryxGuiToolkit.TextBox.TextBox">
+            <Position x="2358" y="534" width="100" height="40" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Text>NOTE: Model 3 is used to evaluate whether using all Mosaic groups would improve model performance.</Text>
+              <Font name="Arial" size="8.25" style="0" />
+              <TextColor name="Black" />
+              <FillColor r="255" g="128" b="64" />
+              <Shape shape="0" />
+              <Justification Justification="4" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="91">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="1589" y="737" width="870" height="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Forest Model 2 - Using Mosaic Groups A - D &amp; Other</Caption>
+          <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Forest Model 2 - Using Mosaic Groups A - D &amp; Other</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="80">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+            <Position x="1614" y="810" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <FormulaFields>
+                <FormulaField expression="IF [MOSAIC GROUP] &gt; &quot;D&quot; &#xA;THEN &quot;Other&quot; &#xA;ELSE [MOSAIC GROUP]&#xA;ENDIF" field="MOSAIC GROUP" size="1073741823" type="V_WString" enabled="true" />
+              </FormulaFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Define new Mosaic Grouping for groups E - S</AnnotationText>
+              <DefaultAnnotationText><![CDATA[MOSAIC GROUP = IF [MOSAIC GROUP] > "D" 
+THEN "Other" 
+ELSE [MOSAIC GROUP]
+ENDIF
+]]></DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+        </Node>
+        <Node ToolID="81">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.CrossTab.CrossTab">
+            <Position x="1746" y="810" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <GroupFields>
+                <Field field="CUSTOMER_ID" />
+                <Field field="LENGTH OF RESIDENCE" />
+                <Field field="NUMBER OF ADULTS IN LIVING UNIT" />
+                <Field field="CHILDREN: AGE 0-18" />
+                <Field field="EST HH INCOME - LOWER BOUND" />
+                <Field field="TOTAL SPEND" />
+                <Field field="SOURCE" />
+              </GroupFields>
+              <HeaderField field="MOSAIC GROUP" />
+              <DataField field="MOSAIC FLAG" />
+              <Methods>
+                <Method method="Sum" />
+              </Methods>
+              <RetainSpecChars value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Pivot Mosaic Group across Mosaic Flag for each Customer ID</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="CUSTOMER_ID" size="11" source="CrossTab:Group:Sum:" type="String" />
+                <Field name="LENGTH OF RESIDENCE" source="CrossTab:Group:Sum:" type="Int64" />
+                <Field name="NUMBER OF ADULTS IN LIVING UNIT" source="CrossTab:Group:Sum:" type="Int64" />
+                <Field name="CHILDREN: AGE 0-18" source="CrossTab:Group:Sum:" type="Int64" />
+                <Field description="TextToColumns: Parsed from EST HOUSEHOLD INCOME" name="EST HH INCOME - LOWER BOUND" source="CrossTab:Group:Sum:" type="Int64" />
+                <Field name="TOTAL SPEND" source="CrossTab:Group:Sum:" type="Double" />
+                <Field name="SOURCE" size="7" source="CrossTab:Group:Sum:" type="String" />
+                <Field name="A" source="CrossTab:Header:MOSAIC GROUP:A:Sum:" type="Int64" />
+                <Field name="B" source="CrossTab:Header:MOSAIC GROUP:B:Sum:" type="Int64" />
+                <Field name="C" source="CrossTab:Header:MOSAIC GROUP:C:Sum:" type="Int64" />
+                <Field name="D" source="CrossTab:Header:MOSAIC GROUP:D:Sum:" type="Int64" />
+                <Field name="Other" source="CrossTab:Header:MOSAIC GROUP:Other:Sum:" type="Int64" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxCrossTab" />
+        </Node>
+        <Node ToolID="82">
+          <GuiSettings>
+            <Position x="1878" y="810" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Value name="listbox Select Incoming Fields">"A","B","C","D","Other"</Value>
+              <Value name="radio Null Value">True</Value>
+              <Value name="radio User Specified Replace From Value">False</Value>
+              <Value name="updown User Replace Value">0.00000</Value>
+              <Value name="radio Mean">False</Value>
+              <Value name="radio Median">False</Value>
+              <Value name="radio Mode">False</Value>
+              <Value name="radio User Specified Replace With Value">True</Value>
+              <Value name="updown User Replace With Value">0.00000</Value>
+              <Value name="checkbox Impute Indicator">False</Value>
+              <Value name="checkbox Imputed Values Separate Field">False</Value>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Replace Nulls with 0 in each Mosaic Group Column</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <Dependencies>
+              <Implicit />
+            </Dependencies>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="CUSTOMER_ID" size="11" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="String" />
+                <Field name="LENGTH OF RESIDENCE" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+                <Field name="NUMBER OF ADULTS IN LIVING UNIT" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+                <Field name="CHILDREN: AGE 0-18" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+                <Field name="EST HH INCOME - LOWER BOUND" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+                <Field name="TOTAL SPEND" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Double" />
+                <Field name="SOURCE" size="7" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="String" />
+                <Field name="A" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+                <Field name="B" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+                <Field name="C" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+                <Field name="D" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+                <Field name="Other" source="Formula: IF &#xA;REGEX_Match([_CurrentFieldName_], '.*(?:_Indicator)$', 0) &amp;&amp; IsNull([_CurrentField_]) THEN &#xA;  0 &#xA;ELSE &#xA;  [_CurrentField_] &#xA;ENDIF" type="Int64" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings Macro="Imputation_v3.yxmc" />
+        </Node>
+        <Node ToolID="83">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+            <Position x="1986" y="810" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Mode>Simple</Mode>
+              <Simple>
+                <Operator>=</Operator>
+                <Field>SOURCE</Field>
+                <Operands>
+                  <IgnoreTimeInDateTime>True</IgnoreTimeInDateTime>
+                  <DateType>fixed</DateType>
+                  <PeriodDate>2025-10-11 14:05:14</PeriodDate>
+                  <PeriodType>
+                  </PeriodType>
+                  <PeriodCount>0</PeriodCount>
+                  <Operand>CURRENT</Operand>
+                  <StartDate>2025-10-11 14:05:14</StartDate>
+                  <EndDate>2025-10-11 14:05:14</EndDate>
+                </Operands>
+              </Simple>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Split Current and New customers</AnnotationText>
+              <DefaultAnnotationText>[SOURCE] = "CURRENT"</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+        </Node>
+        <Node ToolID="84">
+          <GuiSettings>
+            <Position x="2118" y="786" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Value name="Model Name">ForestModel2</Value>
+              <Value name="Y Var">TOTAL SPEND</Value>
+              <Value name="X Vars">LENGTH OF RESIDENCE + NUMBER OF ADULTS IN LIVING UNIT + CHILDREN: AGE 0-18 + EST HH INCOME - LOWER BOUND + A + B + C + D + Other</Value>
+              <Value name="Num Trees">500</Value>
+              <Value name="Custom Num Vars">False</Value>
+              <Value name="Num Vars">3</Value>
+              <Value name="model.size">False</Value>
+              <Value name="total.nodes">100</Value>
+              <Value name="max.depth">10</Value>
+              <Value name="node.size">5</Value>
+              <Value name="replace">True</Value>
+              <Value name="samp.rate">100</Value>
+              <Value name="inches">True</Value>
+              <Value name="in.w">5.50</Value>
+              <Value name="in.h">5.50</Value>
+              <Value name="centimeters">False</Value>
+              <Value name="cm.w">13.00</Value>
+              <Value name="cm.h">14.95</Value>
+              <Value name="graph.resolution">1x</Value>
+              <Value name="pointsize">10</Value>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Forest Model - Calculate Predicted Spend using Mosaic Groups A - D &amp; Other</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <Dependencies>
+              <Implicit />
+            </Dependencies>
+          </Properties>
+          <EngineSettings Macro="Predictive Tools\Forest_Model.yxmc" />
+        </Node>
+        <Node ToolID="87">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+            <Position x="2250" y="882" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <TempFile>C:\Users\Arminn\AppData\Local\Temp\Alteryx\Engine_24788_9dfde137ec214d3d8b87f7a5cf1ae80b_\Engine_24788_ea16852da3884da78e6ebc6a52a98738~.yxdb</TempFile>
+              <TempFileDataProfiling />
+              <Layout>
+                <ViewMode>Single</ViewMode>
+                <ViewSize value="100" />
+                <View1>
+                  <DefaultTab>Report</DefaultTab>
+                  <Hints>
+                    <Table />
+                  </Hints>
+                </View1>
+                <View2 />
+              </Layout>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+        </Node>
+        <Node ToolID="86">
+          <GuiSettings Plugin="Score">
+            <Position x="2334" y="786" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Value name="modelChoice">Local Model</Value>
+              <Value name="score field">FM2_PREDICTED_SPEND</Value>
+              <Value name="is oversampled">False</Value>
+              <Value name="oversampled value">
+              </Value>
+              <Value name="original percent">2</Value>
+              <Value name="log y">False</Value>
+              <Value name="prediction.interval">False</Value>
+              <Value name="interval.level">95</Value>
+              <Value name="append.xdf">False</Value>
+              <Value name="num.records">256000</Value>
+              <Value name="credentials">
+              </Value>
+              <Value name="models">
+              </Value>
+              <Value name="page">
+              </Value>
+              <Value name="errorStatus">
+              </Value>
+              <Value name="modelDetailJSON">
+              </Value>
+              <Value name="modelDetails">{"Name":"","Owner":"","Status":"","Id":"","LastDeployment":"","LastUpdated":"","LatestVersion":"","ActiveVersion":"","NumReplications":"","NumVersions":""}</Value>
+              <Value name="promoteURL">
+              </Value>
+              <Value name="username">
+              </Value>
+              <Value name="model_name">
+              </Value>
+              <Value name="model_owner">
+              </Value>
+              <Value name="apiKey">
+              </Value>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Score Forest Model</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings Macro="Score\Supporting_Macros\score-engine.yxmc" EngineDll="Macro" EngineDllEntryPoint="Score\Supporting_Macros\score-engine.yxmc" />
+        </Node>
+        <Node ToolID="98">
+          <GuiSettings Plugin="AlteryxGuiToolkit.TextBox.TextBox">
+            <Position x="2334" y="906" width="100" height="40" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Text>NOTE: Model 2 is a compromise between Models 1 &amp; 3 by including additional Mosaic groups as "Other"</Text>
+              <Font name="Arial" size="8.25" style="0" />
+              <TextColor name="Black" />
+              <FillColor r="255" g="128" b="64" />
+              <Shape shape="0" />
+              <Justification Justification="4" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="109">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="2597" y="233" width="505" height="480" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Prepare Model data for export</Caption>
+          <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Prepare Model data for export</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="103">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+            <Position x="2622" y="282" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="CUSTOMER_ID" selected="True" />
+                <SelectField field="LENGTH.OF.RESIDENCE" selected="False" rename="LENGTH OF RESIDENCE" />
+                <SelectField field="NUMBER.OF.ADULTS.IN.LIVING.UNIT" selected="False" rename="NUMBER OF ADULTS IN LIVING UNIT" />
+                <SelectField field="CHILDREN..AGE.0.18" selected="False" rename="CHILDREN AGE 0 - 18" />
+                <SelectField field="EST.HH.INCOME...LOWER.BOUND" selected="False" rename="EST HH INCOME - LOWER BOUND" />
+                <SelectField field="TOTAL.SPEND" selected="False" rename="TOTAL SPEND" />
+                <SelectField field="SOURCE" selected="True" />
+                <SelectField field="FM1_PREDICTED_SPEND" selected="True" rename="PREDICTED SPEND" />
+                <SelectField field="*Unknown" selected="False" />
+              </SelectFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+        </Node>
+        <Node ToolID="104">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+            <Position x="2790" y="282" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <FormulaFields>
+                <FormulaField expression="&quot;1&quot;" field="MODEL SOURCE" size="1073741823" type="V_WString" enabled="true" />
+              </FormulaFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText><![CDATA[Flag data as originating from Forest Model 1
+]]></AnnotationText>
+              <DefaultAnnotationText><![CDATA[MODEL SOURCE = "1"
+]]></DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+        </Node>
+        <Node ToolID="105">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+            <Position x="2622" y="438" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="CUSTOMER_ID" selected="True" />
+                <SelectField field="LENGTH.OF.RESIDENCE" selected="False" rename="LENGTH OF RESIDENCE" />
+                <SelectField field="NUMBER.OF.ADULTS.IN.LIVING.UNIT" selected="False" rename="NUMBER OF ADULTS IN LIVING UNIT" />
+                <SelectField field="CHILDREN..AGE.0.18" selected="False" rename="CHILDREN AGE 0 - 18" />
+                <SelectField field="EST.HH.INCOME...LOWER.BOUND" selected="False" rename="EST HH INCOME - LOWER BOUND" />
+                <SelectField field="TOTAL.SPEND" selected="False" rename="TOTAL SPEND" />
+                <SelectField field="SOURCE" selected="True" />
+                <SelectField field="FM3_PREDICTED_SPEND" selected="True" rename="PREDICTED SPEND" />
+                <SelectField field="FM1_PREDICTED_SPEND" selected="False" rename="PREDICTED_SPEND" />
+                <SelectField field="*Unknown" selected="False" />
+              </SelectFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+        </Node>
+        <Node ToolID="106">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+            <Position x="2790" y="438" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <FormulaFields>
+                <FormulaField expression="&quot;3&quot;" field="MODEL SOURCE" size="1073741823" type="V_WString" enabled="true" />
+              </FormulaFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Flag data as originating from Forest Model 3</AnnotationText>
+              <DefaultAnnotationText><![CDATA[MODEL SOURCE = "3"
+]]></DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+        </Node>
+        <Node ToolID="107">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+            <Position x="2622" y="582" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="CUSTOMER_ID" selected="True" />
+                <SelectField field="LENGTH.OF.RESIDENCE" selected="False" rename="LENGTH OF RESIDENCE" />
+                <SelectField field="NUMBER.OF.ADULTS.IN.LIVING.UNIT" selected="False" rename="NUMBER OF ADULTS IN LIVING UNIT" />
+                <SelectField field="CHILDREN..AGE.0.18" selected="False" rename="CHILDREN AGE 0 - 18" />
+                <SelectField field="EST.HH.INCOME...LOWER.BOUND" selected="False" rename="EST HH INCOME - LOWER BOUND" />
+                <SelectField field="TOTAL.SPEND" selected="False" rename="TOTAL SPEND" />
+                <SelectField field="SOURCE" selected="True" />
+                <SelectField field="FM2_PREDICTED_SPEND" selected="True" rename="PREDICTED SPEND" />
+                <SelectField field="FM1_PREDICTED_SPEND" selected="False" rename="PREDICTED SPEND" />
+                <SelectField field="*Unknown" selected="False" />
+              </SelectFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+        </Node>
+        <Node ToolID="108">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+            <Position x="2802" y="582" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <FormulaFields>
+                <FormulaField expression="&quot;2&quot;" field="MODEL SOURCE" size="1073741823" type="V_WString" enabled="true" />
+              </FormulaFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Flag data as originating from Forest Model 12</AnnotationText>
+              <DefaultAnnotationText><![CDATA[MODEL SOURCE = "2"
+]]></DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+        </Node>
+        <Node ToolID="102">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Union.Union">
+            <Position x="2982" y="378" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <AutoResetMode>ByName</AutoResetMode>
+              <MultiMetaInfo>
+                <MetaInfo name="#1">
+                  <RecordInfo>
+                    <Field name="CUSTOMER_ID" size="1073741823" source="R-DATA:" type="V_WString" column="1" />
+                    <Field name="SOURCE" size="1073741823" source="R-DATA:" type="V_WString" column="2" />
+                    <Field name="PREDICTED SPEND" source="R-DATA:" type="Double" column="3" />
+                    <Field name="MODEL SOURCE" size="1073741823" source="Formula: &quot;1&quot;" type="V_WString" column="4" />
+                  </RecordInfo>
+                </MetaInfo>
+                <MetaInfo name="#2">
+                  <RecordInfo>
+                    <Field name="CUSTOMER_ID" size="1073741823" source="R-DATA:" type="V_WString" column="1" />
+                    <Field name="SOURCE" size="1073741823" source="R-DATA:" type="V_WString" column="2" />
+                    <Field name="PREDICTED SPEND" source="R-DATA:" type="Double" column="3" />
+                    <Field name="MODEL SOURCE" size="1073741823" source="Formula: &quot;2&quot;" type="V_WString" column="4" />
+                  </RecordInfo>
+                </MetaInfo>
+                <MetaInfo name="#3">
+                  <RecordInfo>
+                    <Field name="CUSTOMER_ID" size="1073741823" source="R-DATA:" type="V_WString" column="1" />
+                    <Field name="SOURCE" size="1073741823" source="R-DATA:" type="V_WString" column="2" />
+                    <Field name="PREDICTED SPEND" source="R-DATA:" type="Double" column="3" />
+                    <Field name="MODEL SOURCE" size="1073741823" source="Formula: &quot;3&quot;" type="V_WString" column="4" />
+                  </RecordInfo>
+                </MetaInfo>
+              </MultiMetaInfo>
+              <ByName_ErrorMode>Warning</ByName_ErrorMode>
+              <ByName_OutputMode>All</ByName_OutputMode>
+              <Mode>ManualDelayed</Mode>
+              <SetOutputOrder value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Combine model data into one source</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxUnion" />
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="101">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="1601" y="125" width="289" height="261" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Prepare Customer &amp; Mosaic Detail</Caption>
+          <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Prepare Customer &amp; Mosaic Detail</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="100">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+            <Position x="1626" y="174" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="MOSAIC FLAG" selected="False" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Filter only Mosaic related information</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+        </Node>
+        <Node ToolID="99">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+            <Position x="1758" y="210" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <File MaxRecords="" FileFormat="25">C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\LifetimeValue_CustomerMosaic_SubgroupDetail.xlsx|||Mosaic Subgroup Detail</File>
+              <Passwords />
+              <Disable>False</Disable>
+              <FormatSpecificOptions>
+                <PreserveFormat>False</PreserveFormat>
+                <UNCLocal>False</UNCLocal>
+                <SkipFieldNames>False</SkipFieldNames>
+                <SuppressBlankFile>False</SuppressBlankFile>
+                <OutputOption>Overwrite</OutputOption>
+              </FormatSpecificOptions>
+              <MultiFile value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Output to LifetimeValue_CustomerMosaic_SubgroupDetail.xlsx
+Sheet=Mosaic Subgroup Detail</AnnotationText>
+              <DefaultAnnotationText>LifetimeValue_CustomerMosaic_SubgroupDetail.xlsx
+Query=Mosaic Subgroup Detail</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <Dependencies>
+              <Implicit />
+            </Dependencies>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileOutput" />
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="89">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="2021" y="89" width="366" height="241" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Forest Model 1 - Using Mosaic Groups A - D</Caption>
+          <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Forest Model 1 - Using Mosaic Groups A - D</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="51">
+          <GuiSettings>
+            <Position x="2046" y="138" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Value name="Model Name">ForestModel1</Value>
+              <Value name="Y Var">TOTAL SPEND</Value>
+              <Value name="X Vars">LENGTH OF RESIDENCE + NUMBER OF ADULTS IN LIVING UNIT + CHILDREN: AGE 0-18 + EST HH INCOME - LOWER BOUND + A + B + C + D</Value>
+              <Value name="Num Trees">500</Value>
+              <Value name="Custom Num Vars">False</Value>
+              <Value name="Num Vars">3</Value>
+              <Value name="model.size">False</Value>
+              <Value name="total.nodes">100</Value>
+              <Value name="max.depth">10</Value>
+              <Value name="node.size">5</Value>
+              <Value name="replace">True</Value>
+              <Value name="samp.rate">100</Value>
+              <Value name="inches">True</Value>
+              <Value name="in.w">5.50</Value>
+              <Value name="in.h">5.50</Value>
+              <Value name="centimeters">False</Value>
+              <Value name="cm.w">13.00</Value>
+              <Value name="cm.h">14.95</Value>
+              <Value name="graph.resolution">1x</Value>
+              <Value name="pointsize">10</Value>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Forest Model - Calculate Predicted Spend using Mosaic Groups A - D</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <Dependencies>
+              <Implicit />
+            </Dependencies>
+          </Properties>
+          <EngineSettings Macro="Predictive Tools\Forest_Model.yxmc" />
+        </Node>
+        <Node ToolID="53">
+          <GuiSettings Plugin="Score">
+            <Position x="2178" y="150" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Value name="modelChoice">Local Model</Value>
+              <Value name="score field">FM1_PREDICTED_SPEND</Value>
+              <Value name="is oversampled">False</Value>
+              <Value name="oversampled value">
+              </Value>
+              <Value name="original percent">2</Value>
+              <Value name="log y">False</Value>
+              <Value name="prediction.interval">False</Value>
+              <Value name="interval.level">95</Value>
+              <Value name="append.xdf">False</Value>
+              <Value name="num.records">256000</Value>
+              <Value name="credentials">
+              </Value>
+              <Value name="models">
+              </Value>
+              <Value name="page">
+              </Value>
+              <Value name="errorStatus">
+              </Value>
+              <Value name="modelDetailJSON">
+              </Value>
+              <Value name="modelDetails">{"Name":"","Owner":"","Status":"","Id":"","LastDeployment":"","LastUpdated":"","LatestVersion":"","ActiveVersion":"","NumReplications":"","NumVersions":""}</Value>
+              <Value name="promoteURL">
+              </Value>
+              <Value name="username">
+              </Value>
+              <Value name="model_name">
+              </Value>
+              <Value name="model_owner">
+              </Value>
+              <Value name="apiKey">
+              </Value>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Score Forest Model</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings Macro="Score\Supporting_Macros\score-engine.yxmc" EngineDll="Macro" EngineDllEntryPoint="Score\Supporting_Macros\score-engine.yxmc" />
+        </Node>
+        <Node ToolID="62">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+            <Position x="2190" y="246" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <TempFile>C:\Users\Arminn\AppData\Local\Temp\Alteryx\Engine_24788_9dfde137ec214d3d8b87f7a5cf1ae80b_\Engine_24788_5b0c2b1cefff46b3a8d9b7eb575c2a48~.yxdb</TempFile>
+              <TempFileDataProfiling />
+              <Layout>
+                <ViewMode>Single</ViewMode>
+                <ViewSize value="100" />
+                <View1>
+                  <DefaultTab>Report</DefaultTab>
+                  <Hints>
+                    <Table />
+                  </Hints>
+                </View1>
+                <View2 />
+              </Layout>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+        </Node>
+        <Node ToolID="96">
+          <GuiSettings Plugin="AlteryxGuiToolkit.TextBox.TextBox">
+            <Position x="2262" y="234" width="100" height="40" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Text>NOTE: Model as described in the Demo</Text>
+              <Font name="Arial" size="8.25" style="0" />
+              <TextColor name="Black" />
+              <FillColor r="255" g="128" b="64" />
+              <Shape shape="0" />
+              <Justification Justification="4" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="48">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="54" y="176" width="449" height="352" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Initialize Input</Caption>
+          <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Initialize Input</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="15">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+            <Position x="79" y="225" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Passwords />
+              <File RecordLimit="" SearchSubDirs="False" FileFormat="0" OutputFileName="">C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv</File>
+              <FormatSpecificOptions>
+                <HeaderRow>True</HeaderRow>
+                <IgnoreErrors>False</IgnoreErrors>
+                <AllowShareWrite>False</AllowShareWrite>
+                <ImportLine>1</ImportLine>
+                <FieldLen>254</FieldLen>
+                <SingleThreadRead>False</SingleThreadRead>
+                <IgnoreQuotes>DoubleQuotes</IgnoreQuotes>
+                <Delimeter>,</Delimeter>
+                <QuoteRecordBreak>False</QuoteRecordBreak>
+                <CodePage>28591</CodePage>
+              </FormatSpecificOptions>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Get Input from Lifetime_Value.CurrentCustomers.csv</AnnotationText>
+              <DefaultAnnotationText>Lifetime_Value.CurrentCustomers.csv</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <Dependencies>
+              <Implicit />
+            </Dependencies>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="CUSTOMER_ID" size="254" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="V_WString" />
+                <Field name="TOTAL SPEND" size="254" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="V_WString" />
+                <Field name="STORE VISITS" size="254" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="V_WString" />
+                <Field name="SPEND CATEGORY" size="254" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="V_WString" />
+                <Field name="VISIT CATEGORY" size="254" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="V_WString" />
+                <Field name="AVG SPEND" size="254" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="V_WString" />
+                <Field name="CITY NAME" size="254" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="V_WString" />
+                <Field name="STATE ABBREVIATION" size="254" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="V_WString" />
+                <Field name="FIPS ZIP CODE" size="254" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="V_WString" />
+                <Field name="EST HOUSEHOLD INCOME V5" size="254" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="V_WString" />
+                <Field name="LENGTH OF RESIDENCE" size="254" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="V_WString" />
+                <Field name="NUMBER OF ADULTS IN LIVING UNIT" size="254" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="V_WString" />
+                <Field name="MOSAIC HOUSEHOLD" size="254" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="V_WString" />
+                <Field name="CHILDREN: AGE 0-18 VERSION 3" size="254" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.CurrentCustomers.csv" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+        </Node>
+        <Node ToolID="19">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+            <Position x="223" y="226" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <FormulaFields>
+                <FormulaField expression="&quot;Current&quot;" field="SOURCE" size="1073741823" type="V_WString" enabled="true" />
+              </FormulaFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText><![CDATA[Identify Current customers with "Current" tag in the SOURCE column
+]]></AnnotationText>
+              <DefaultAnnotationText><![CDATA[SOURCE = "Current"
+]]></DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+        </Node>
+        <Node ToolID="17">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+            <Position x="79" y="381" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Passwords />
+              <File OutputFileName="" FileFormat="19" SearchSubDirs="False" RecordLimit="">C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Lifetime_Value.NewCustomers.yxdb</File>
+              <FormatSpecificOptions />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Get Input from Lifetime_Value.NewCustomers.yxdb</AnnotationText>
+              <DefaultAnnotationText>Lifetime_Value.NewCustomers.yxdb</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <Dependencies>
+              <Implicit />
+            </Dependencies>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="CUSTOMER_ID" size="64" source="Formula: ToString(RANDINT(9))+ToString(RANDINT(9))+LEFT([CUSTOMER_ID],6)+ToString(RANDINT(9))" type="V_WString" />
+                <Field name="CITY NAME" size="27" source="Calgary:Field: C:\Program Files (x86)\Alteryx\DataProducts\Calgary\Experian_Household_Analytics_082015\ConsumerView.cydb" type="V_String" />
+                <Field name="STATE ABBREVIATION" size="2" source="Calgary:Field: C:\Program Files (x86)\Alteryx\DataProducts\Calgary\Experian_Household_Analytics_082015\ConsumerView.cydb" type="String" />
+                <Field name="FIPS ZIP CODE" size="5" source="Calgary:Field: C:\Program Files (x86)\Alteryx\DataProducts\Calgary\Experian_Household_Analytics_082015\ConsumerView.cydb" type="String" />
+                <Field name="EST HOUSEHOLD INCOME V5" size="64" source="Formula: IF [EST HOUSEHOLD INCOME V5]=&quot;$&quot; THEN Null() ELSE [EST HOUSEHOLD INCOME V5] ENDIF" type="V_WString" />
+                <Field name="LENGTH OF RESIDENCE" size="2" source="Calgary:Field: C:\Program Files (x86)\Alteryx\DataProducts\Calgary\Experian_Household_Analytics_082015\ConsumerView.cydb" type="String" />
+                <Field name="NUMBER OF ADULTS IN LIVING UNIT" source="Calgary:Field: C:\Program Files (x86)\Alteryx\DataProducts\Calgary\Experian_Household_Analytics_082015\ConsumerView.cydb" type="Byte" />
+                <Field name="MOSAIC HOUSEHOLD" size="3" source="Calgary:Field: C:\Program Files (x86)\Alteryx\DataProducts\Calgary\Experian_Household_Analytics_082015\ConsumerView.cydb" type="String" />
+                <Field name="CHILDREN: AGE 0-18 VERSION 3" size="64" source="Calgary:Field: C:\Program Files (x86)\Alteryx\DataProducts\Calgary\Experian_Household_Analytics_082015\ConsumerView.cydb" type="String" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+        </Node>
+        <Node ToolID="20">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+            <Position x="211" y="382" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <FormulaFields>
+                <FormulaField expression="&quot;New&quot;" field="Source" size="1073741823" type="V_WString" enabled="true" />
+              </FormulaFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText><![CDATA[Identify New customers with "New" tag in the SOURCE column
+]]></AnnotationText>
+              <DefaultAnnotationText><![CDATA[Source = "New"
+]]></DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+        </Node>
+        <Node ToolID="21">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Union.Union">
+            <Position x="379" y="298" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <ByName_ErrorMode>Warning</ByName_ErrorMode>
+              <ByName_OutputMode>All</ByName_OutputMode>
+              <Mode>ByName</Mode>
+              <SetOutputOrder value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Join Current and New customer records</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxUnion" />
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="49">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="881" y="461" width="656" height="450" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Replace Household Income with Average Household Income per Mosaic Subgroup where Income = NULL</Caption>
+          <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Replace Household Income with Average Household Income per Mosaic Subgroup where Income = NULL</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="40">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Sort.Sort">
+            <Position x="918" y="594" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <SortInfo locale="1033">
+                <Field field="EST HH INCOME - LOWER BOUND" order="Ascending" />
+                <Field field="CUSTOMER_ID" order="Descending" />
+              </SortInfo>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Sort by Household Income - Asc and 
+Customer ID - Desc</AnnotationText>
+              <DefaultAnnotationText>EST HH INCOME - LOWER BOUND - Ascending
+CUSTOMER_ID - Descending</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSort" />
+        </Node>
+        <Node ToolID="39">
+          <GuiSettings>
+            <Position x="1014" y="510" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Value name="Check Box (135)">False</Value>
+              <Value name="Check Box (136)">False</Value>
+              <Value name="List Box (11)">"EST HH INCOME - LOWER BOUND"</Value>
+              <Value name="Check Box (84)">False</Value>
+              <Value name="Check Box (117)">False</Value>
+              <Value name="Check Box (15)">True</Value>
+              <Value name="Check Box (109)">False</Value>
+              <Value name="Check Box (122)">False</Value>
+              <Value name="Check Box (53)">False</Value>
+              <Value name="Check Box (58)">False</Value>
+              <Value name="Check Box (70)">False</Value>
+              <Value name="Check Box (77)">False</Value>
+              <Value name="Drop Down (81)">upper</Value>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Format EST HOUSEHOLD INCOME field</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <Dependencies>
+              <Implicit />
+            </Dependencies>
+          </Properties>
+          <EngineSettings Macro="Cleanse.yxmc" />
+        </Node>
+        <Node ToolID="41">
+          <GuiSettings Plugin="AlteryxSpatialPluginsGui.Summarize.Summarize">
+            <Position x="1014" y="750" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <SummarizeFields>
+                <SummarizeField field="MOSAIC SUBGROUP" action="GroupBy" rename="MOSAIC SUBGROUP" />
+                <SummarizeField field="EST HH INCOME - LOWER BOUND" action="Avg" rename="Avg_EST HH INCOME - LOWER BOUND" />
+              </SummarizeFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Calculate Avg of each Mosaic Group's household income</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxSpatialPluginsEngine.dll" EngineDllEntryPoint="AlteryxSummarize" />
+        </Node>
+        <Node ToolID="42">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Join.Join">
+            <Position x="1122" y="618" />
+          </GuiSettings>
+          <Properties>
+            <Configuration joinByRecordPos="False">
+              <JoinInfo connection="Left">
+                <Field field="MOSAIC SUBGROUP" />
+              </JoinInfo>
+              <JoinInfo connection="Right">
+                <Field field="MOSAIC SUBGROUP" />
+              </JoinInfo>
+              <SelectConfiguration>
+                <Configuration outputConnection="Join">
+                  <OrderChanged value="False" />
+                  <CommaDecimal value="False" />
+                  <SelectFields>
+                    <SelectField field="Right_MOSAIC SUBGROUP" selected="True" rename="Right_MOSAIC SUBGROUP" input="Right_" />
+                    <SelectField field="Right_MOSAIC GROUP" selected="False" rename="Right_MOSAIC GROUP" input="Right_" />
+                    <SelectField field="*Unknown" selected="True" />
+                  </SelectFields>
+                </Configuration>
+              </SelectConfiguration>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Join Household Income and Average Household Income per Mosaic Group</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoin" />
+        </Node>
+        <Node ToolID="44">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+            <Position x="1266" y="618" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <FormulaFields>
+                <FormulaField expression="IF IsNull([EST HH INCOME - LOWER BOUND]) &#xA;THEN [Avg_EST HH INCOME - LOWER BOUND] &#xA;ELSE [EST HH INCOME - LOWER BOUND] &#xA;ENDIF" field="EST HH INCOME - LOWER BOUND" size="8" type="Int64" enabled="true" />
+              </FormulaFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Replace missing Household Income with Average Household Income per Mosaic Group</AnnotationText>
+              <DefaultAnnotationText>EST HH INCOME - LOWER BOUND = IF IsNull([EST HH INCOME - LOWER BOUND]) 
+THEN [Av...</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+        </Node>
+        <Node ToolID="46">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+            <Position x="1446" y="582" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="MOSAIC FLAG" selected="True" type="Byte" size="1" />
+                <SelectField field="MOSAIC NAME" selected="False" />
+                <SelectField field="MOSAIC DESCRIPTION" selected="False" />
+                <SelectField field="Right_MOSAIC SUBGROUP" selected="False" />
+                <SelectField field="Avg_EST HH INCOME - LOWER BOUND" selected="False" />
+                <SelectField field="Right_MOSAIC GROUP" selected="False" />
+                <SelectField field="Name" selected="False" />
+                <SelectField field="Short Description" selected="False" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+        </Node>
+        <Node ToolID="95">
+          <GuiSettings Plugin="AlteryxGuiToolkit.TextBox.TextBox">
+            <Position x="906" y="786" width="100" height="40" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Text>NOTE: Here I calculate the Average by Mosaic Subgroup rather than Group (as stated in the demo) because it delivers more accurate Household Income values and thus slightly improves the Forest model</Text>
+              <Font name="Arial" size="8.25" style="0" />
+              <TextColor name="Black" />
+              <FillColor r="255" g="128" b="64" />
+              <Shape shape="0" />
+              <Justification Justification="4" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="37">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="53" y="581" width="684" height="222" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Gather Segment/Group detail</Caption>
+          <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Gather Segment/Group detail</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="35">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+            <Position x="366" y="642" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Mode>Simple</Mode>
+              <Simple>
+                <Operator>=</Operator>
+                <Field>TEST</Field>
+                <Operands>
+                  <IgnoreTimeInDateTime>True</IgnoreTimeInDateTime>
+                  <DateType>fixed</DateType>
+                  <PeriodDate>2025-10-10 15:46:40</PeriodDate>
+                  <PeriodType>
+                  </PeriodType>
+                  <PeriodCount>0</PeriodCount>
+                  <Operand>KEEP</Operand>
+                  <StartDate>2025-10-10 15:46:40</StartDate>
+                  <EndDate>2025-10-10 15:46:40</EndDate>
+                </Operands>
+              </Simple>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Filter out unnecessary data</AnnotationText>
+              <DefaultAnnotationText>[TEST] = "KEEP"</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+        </Node>
+        <Node ToolID="34">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+            <Position x="222" y="630" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <FormulaFields>
+                <FormulaField expression="IF Length([Segment/ Group]) = 1 &#xA;THEN &quot;KEEP&quot;&#xA;ELSE &quot;REMOVE&quot; &#xA;ENDIF" field="TEST" size="1073741823" type="V_WString" enabled="true" />
+              </FormulaFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Isolate Mosaic Group Details and descriptions</AnnotationText>
+              <DefaultAnnotationText><![CDATA[TEST = IF Length([Segment/ Group]) = 1 
+THEN "KEEP"
+ELSE "REMOVE" 
+ENDIF
+]]></DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+        </Node>
+        <Node ToolID="33">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+            <Position x="78" y="630" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Passwords />
+              <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="25">C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Mosaic_Naming.xlsx|||`Table 1$`</File>
+              <FormatSpecificOptions>
+                <FirstRowData>False</FirstRowData>
+                <ImportLine>8</ImportLine>
+              </FormatSpecificOptions>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Initialize Mosaic Group details from Mosaic_Naming.xlsx</AnnotationText>
+              <DefaultAnnotationText>Mosaic_Naming.xlsx
+Query=`Table 1$`</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <Dependencies>
+              <Implicit />
+            </Dependencies>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="Segment/ Group" size="255" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Mosaic_Naming.xlsx|||`Table 1$`" type="V_WString" />
+                <Field name="Name" size="255" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Mosaic_Naming.xlsx|||`Table 1$`" type="V_String" />
+                <Field name="Short Description" size="255" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Mosaic_Naming.xlsx|||`Table 1$`" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+        </Node>
+        <Node ToolID="65">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+            <Position x="498" y="642" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="Segment/ Group" selected="True" rename="MOSAIC GROUP" />
+                <SelectField field="Name" selected="True" rename="MOSAIC NAME" />
+                <SelectField field="Short Description" selected="True" rename="MOSAIC DESCRIPTION" />
+                <SelectField field="TEST" selected="False" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+        </Node>
+        <Node ToolID="66">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+            <Position x="606" y="642" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <File MaxRecords="" FileFormat="25">C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\LifetimeValueMosaicGroups.xlsx|||Mosaic Groups</File>
+              <Passwords />
+              <Disable>False</Disable>
+              <FormatSpecificOptions>
+                <PreserveFormat>False</PreserveFormat>
+                <UNCLocal>False</UNCLocal>
+                <SkipFieldNames>False</SkipFieldNames>
+                <SuppressBlankFile>False</SuppressBlankFile>
+                <OutputOption>Overwrite</OutputOption>
+              </FormatSpecificOptions>
+              <MultiFile value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Output to LifetimeValueMosaicGroups.xlsx
+Sheet=Mosaic Groups</AnnotationText>
+              <DefaultAnnotationText>LifetimeValueMosaicGroups.xlsx
+Query=Mosaic Groups</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <Dependencies>
+              <Implicit />
+            </Dependencies>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileOutput" />
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="58">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="53" y="845" width="793" height="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Gather Subgroup detail</Caption>
+          <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Gather Subgroup detail</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="55">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+            <Position x="366" y="894" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Mode>Simple</Mode>
+              <Simple>
+                <Operator>=</Operator>
+                <Field>TEST</Field>
+                <Operands>
+                  <IgnoreTimeInDateTime>True</IgnoreTimeInDateTime>
+                  <DateType>fixed</DateType>
+                  <PeriodDate>2025-10-10 15:46:40</PeriodDate>
+                  <PeriodType>
+                  </PeriodType>
+                  <PeriodCount>0</PeriodCount>
+                  <Operand>KEEP</Operand>
+                  <StartDate>2025-10-10 15:46:40</StartDate>
+                  <EndDate>2025-10-10 15:46:40</EndDate>
+                </Operands>
+              </Simple>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Filter out unnecessary data</AnnotationText>
+              <DefaultAnnotationText>[TEST] = "KEEP"</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+        </Node>
+        <Node ToolID="56">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+            <Position x="222" y="894" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <FormulaFields>
+                <FormulaField expression="IF Length([Segment/ Group]) = 3 &#xA;THEN &quot;KEEP&quot;&#xA;ELSE &quot;REMOVE&quot; &#xA;ENDIF" field="TEST" size="1073741823" type="V_WString" enabled="true" />
+              </FormulaFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Isolate Mosaic Group Details and descriptions</AnnotationText>
+              <DefaultAnnotationText><![CDATA[TEST = IF Length([Segment/ Group]) = 3 
+THEN "KEEP"
+ELSE "REMOVE" 
+ENDIF
+]]></DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+        </Node>
+        <Node ToolID="57">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+            <Position x="77" y="893" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Passwords />
+              <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="25">C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Mosaic_Naming.xlsx|||`Table 1$`</File>
+              <FormatSpecificOptions>
+                <FirstRowData>False</FirstRowData>
+                <ImportLine>8</ImportLine>
+              </FormatSpecificOptions>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Initialize Mosaic Group details from Mosaic_Naming.xlsx</AnnotationText>
+              <DefaultAnnotationText>Mosaic_Naming.xlsx
+Query=`Table 1$`</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <Dependencies>
+              <Implicit />
+            </Dependencies>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="Segment/ Group" size="255" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Mosaic_Naming.xlsx|||`Table 1$`" type="V_WString" />
+                <Field name="Name" size="255" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Mosaic_Naming.xlsx|||`Table 1$`" type="V_String" />
+                <Field name="Short Description" size="255" source="File: C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\Sample Data\Mosaic_Naming.xlsx|||`Table 1$`" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+        </Node>
+        <Node ToolID="61">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+            <Position x="498" y="906" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <FormulaFields>
+                <FormulaField expression="LEFT([Segment/ Group], 1)" field="MOSAIC_GROUP" size="1073741823" type="V_WString" enabled="true" />
+                <FormulaField expression="RIGHT([Segment/ Group], 2)" field="MOSAIC_SUBGROUPID" size="1073741823" type="V_WString" enabled="true" />
+              </FormulaFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Isolate Mosaic Subgroups</AnnotationText>
+              <DefaultAnnotationText>MOSAIC_GROUP = LEFT([Segment/ Group], 1)
+MOSAIC_SUBGROUPID = RIGHT([Segment/ Gro...</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+        </Node>
+        <Node ToolID="64">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+            <Position x="594" y="906" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <OrderChanged value="True" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="MOSAIC_GROUP" selected="True" rename="MOSAIC GROUP" />
+                <SelectField field="MOSAIC_SUBGROUPID" selected="True" rename="MOSAIC SUBGROUP" />
+                <SelectField field="Name" selected="True" rename="MOSAIC NAME" />
+                <SelectField field="Short Description" selected="True" rename="MOSAIC DESCRIPTION" />
+                <SelectField field="Segment/ Group" selected="False" />
+                <SelectField field="TEST" selected="False" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+        </Node>
+        <Node ToolID="63">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+            <Position x="714" y="918" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <File MaxRecords="" FileFormat="25">C:\Users\Arminn\OneDrive\Documents\Development\Dimago Technical\Lifetime Value Data Files\LifetimeValueMosaicSubgroups.xlsx|||Mosaic Subgroups</File>
+              <Passwords />
+              <Disable>False</Disable>
+              <FormatSpecificOptions>
+                <PreserveFormat>False</PreserveFormat>
+                <UNCLocal>False</UNCLocal>
+                <SkipFieldNames>False</SkipFieldNames>
+                <SuppressBlankFile>False</SuppressBlankFile>
+                <OutputOption>Overwrite</OutputOption>
+              </FormatSpecificOptions>
+              <MultiFile value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Output to LifetimeValueMosaicSubgroups.xlsx
+Sheet=Mosaic Subgroups</AnnotationText>
+              <DefaultAnnotationText>LifetimeValueMosaicSubgroups.xlsx
+Query=Mosaic Subgroups</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <Dependencies>
+              <Implicit />
+            </Dependencies>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileOutput" />
+        </Node>
+      </ChildNodes>
+    </Node>
+  </Nodes>
+  <Connections>
+    <Connection>
+      <Origin ToolID="22" Connection="Output" />
+      <Destination ToolID="24" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="23" Connection="Output" />
+      <Destination ToolID="22" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="24" Connection="Output" />
+      <Destination ToolID="25" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="25" Connection="Output" />
+      <Destination ToolID="29" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="29" Connection="Output" />
+      <Destination ToolID="30" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="30" Connection="Output" />
+      <Destination ToolID="31" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="31" Connection="Output" />
+      <Destination ToolID="32" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="32" Connection="Output" />
+      <Destination ToolID="38" Connection="Left" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="65" Connection="Output" />
+      <Destination ToolID="38" Connection="Right" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="38" Connection="Join" />
+      <Destination ToolID="40" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="45" Connection="Output" />
+      <Destination ToolID="47" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="47" Connection="Output" />
+      <Destination ToolID="50" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="47" Connection="Output" />
+      <Destination ToolID="53" Connection="Model" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="51" Connection="Output" />
+      <Destination ToolID="53" Connection="Data" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="47" Connection="Output" />
+      <Destination ToolID="72" Connection="Model" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="79" Connection="Output" />
+      <Destination ToolID="72" Connection="Data" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="50" Connection="True" />
+      <Destination ToolID="51" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="50" Connection="True" />
+      <Destination ToolID="79" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="79" Connection="Reports" />
+      <Destination ToolID="73" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="72" Connection="Output" />
+      <Destination ToolID="105" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="80" Connection="Output" />
+      <Destination ToolID="81" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="81" Connection="Output" />
+      <Destination ToolID="82" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="82" Connection="Output" />
+      <Destination ToolID="83" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="82" Connection="Output" />
+      <Destination ToolID="86" Connection="Model" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="84" Connection="Output" />
+      <Destination ToolID="86" Connection="Data" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="83" Connection="True" />
+      <Destination ToolID="84" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="84" Connection="Reports" />
+      <Destination ToolID="87" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="86" Connection="Output" />
+      <Destination ToolID="107" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="103" Connection="Output" />
+      <Destination ToolID="104" Connection="Input" />
+    </Connection>
+    <Connection name="#1">
+      <Origin ToolID="104" Connection="Output" />
+      <Destination ToolID="102" Connection="Input" />
+    </Connection>
+    <Connection name="#3">
+      <Origin ToolID="106" Connection="Output" />
+      <Destination ToolID="102" Connection="Input" />
+    </Connection>
+    <Connection name="#2">
+      <Origin ToolID="108" Connection="Output" />
+      <Destination ToolID="102" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="105" Connection="Output" />
+      <Destination ToolID="106" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="107" Connection="Output" />
+      <Destination ToolID="108" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="102" Connection="Output" />
+      <Destination ToolID="92" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="100" Connection="Output" />
+      <Destination ToolID="99" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="51" Connection="Reports" />
+      <Destination ToolID="62" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="53" Connection="Output" />
+      <Destination ToolID="103" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="15" Connection="Output" />
+      <Destination ToolID="19" Connection="Input" />
+    </Connection>
+    <Connection name="#1">
+      <Origin ToolID="19" Connection="Output" />
+      <Destination ToolID="21" Connection="Input" />
+    </Connection>
+    <Connection name="#2">
+      <Origin ToolID="20" Connection="Output" />
+      <Destination ToolID="21" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="17" Connection="Output" />
+      <Destination ToolID="20" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="21" Connection="Output" />
+      <Destination ToolID="23" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="40" Connection="Output" />
+      <Destination ToolID="39" Connection="Input2" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="40" Connection="Output" />
+      <Destination ToolID="41" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="39" Connection="Output26" />
+      <Destination ToolID="42" Connection="Left" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="41" Connection="Output" />
+      <Destination ToolID="42" Connection="Right" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="42" Connection="Join" />
+      <Destination ToolID="44" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="44" Connection="Output" />
+      <Destination ToolID="46" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="46" Connection="Output" />
+      <Destination ToolID="45" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="46" Connection="Output" />
+      <Destination ToolID="80" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="46" Connection="Output" />
+      <Destination ToolID="100" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="35" Connection="True" />
+      <Destination ToolID="65" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="34" Connection="Output" />
+      <Destination ToolID="35" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="33" Connection="Output" />
+      <Destination ToolID="34" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="65" Connection="Output" />
+      <Destination ToolID="66" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="55" Connection="True" />
+      <Destination ToolID="61" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="56" Connection="Output" />
+      <Destination ToolID="55" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="57" Connection="Output" />
+      <Destination ToolID="56" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="61" Connection="Output" />
+      <Destination ToolID="64" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="64" Connection="Output" />
+      <Destination ToolID="63" Connection="Input" />
+    </Connection>
+  </Connections>
+  <Properties>
+    <Memory default="True" />
+    <GlobalRecordLimit value="0" />
+    <TempFiles default="True" />
+    <Annotation on="True" includeToolName="False" />
+    <ConvErrorLimit value="10" />
+    <ConvErrorLimit_Stop value="False" />
+    <CancelOnError value="False" />
+    <DisableBrowse value="False" />
+    <EnablePerformanceProfiling value="False" />
+    <RunWithE2 value="True" />
+    <PredictiveToolsCodePage value="1252" />
+    <DisableAllOutput value="False" />
+    <ShowAllMacroMessages value="False" />
+    <ShowConnectionStatusIsOn value="True" />
+    <ShowConnectionStatusOnlyWhenRunning value="True" />
+    <ZoomLevel value="0" />
+    <LayoutType>Horizontal</LayoutType>
+    <IsTemplate value="False" />
+    <MetaInfo>
+      <NameIsFileName value="True" />
+      <Name>Alteryx Training Demo</Name>
+      <Description />
+      <RootToolName />
+      <ToolVersion />
+      <ToolInDb value="False" />
+      <CategoryName />
+      <SearchTags />
+      <Author />
+      <Company />
+      <Copyright />
+      <DescriptionLink actual="" displayed="" />
+      <Example>
+        <Description />
+        <File />
+      </Example>
+      <WorkflowId value="1937afed-7444-4519-a5f5-691326a6de31" />
+      <Telemetry>
+        <PreviousWorkflowId value="0977b455-1b13-4725-9474-3def618e30d0" />
+        <OriginWorkflowId value="0977b455-1b13-4725-9474-3def618e30d0" />
+      </Telemetry>
+      <PlatformWorkflowId value="" />
+    </MetaInfo>
+    <Events>
+      <Enabled value="True" />
+    </Events>
+  </Properties>
+</AlteryxDocument>
